@@ -1,5 +1,18 @@
 # LogiConBench Data Construction
 
+> ## 📢 Updates (December 2026)
+>
+> **1. Corrected labels.** The original labelling in step 3 could mark some inconsistent label lists as consistent. Step 3 now builds the graph down to the atoms, so the labels match a full truth table (details in the pipeline section below). The released data has been regenerated with the corrected labels; it now contains **235,766 samples**.
+>
+> **2. Test-set impact.** In the test sets used in the paper, **about 5.2% of the items (210 of 4,007; 3.5–8.5% per k)** had wrong original labels. We re-scored Task 1 and Task 2 without these items. The numbers in the paper's Tables 2, 3 and 11 change only slightly: Task 1 accuracy by 0.24 percentage points on average (at most 1.5), Task 2 Exact accuracy by 0.06 points on average (at most 0.9). The re-scored tables are in [`paper_tables_after_removing_wrong_labels.xlsx`](paper_tables_after_removing_wrong_labels.xlsx); changed cells are in red, with the paper's original value in brackets.
+>
+> **3. The main conclusions do not change:**
+> - **Task 1 (Discriminative):** the strongest models (gpt-5, grok-4-fast) still reach about 85–96% accuracy.
+> - **Prompting helps:** average Task 1 accuracy still rises from zero-shot (59.23%) to 3-shot (65.74%) to 3-shot with reasoning paths (67.63%).
+> - **More statements are harder:** average Task 1 accuracy still drops from 65.87% at k = 2 to 59.61% at k = 5.
+> - **Task 2 (Enumerative) remains very hard:** the best average Exact accuracy is still about 34% (gpt-5, 3-shot with reasoning paths: 34.1%), and reasoning paths still give the best results.
+> - **Task 3 (Generative)** does not use these labels and is unaffected.
+
 This repository provides the pipeline for constructing the **LogiConBench** dataset, a large-scale benchmark for evaluating logical consistency in LLMs. The dataset contains **235,766 samples** with $k=2,3,4,5$ statements, automatically generated from symbolic logical graphs and translated into natural language.
 
 ## 🔧 Data Construction Pipeline
@@ -57,3 +70,7 @@ Each line is one sample with the following fields:
 | `original_expr` | The rewritten statement before rewriting |
 | `rewritten_expr` | The rewritten statement after rewriting |
 | `nl_nodes` | The k statements in natural language |
+
+## 📊 Re-scored Paper Tables
+
+- `paper_tables_after_removing_wrong_labels.xlsx`: Tables 2, 3 and 11 of the paper, re-scored after removing the test items with wrong original labels. Red cells changed; the paper's original value is in brackets. The `Notes` sheet lists the number of items kept per k and the metric definitions.
